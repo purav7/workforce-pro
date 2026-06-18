@@ -16,6 +16,15 @@ This project demonstrates:
 - Full-stack architecture
 
 ---
+## Screenshots
+
+### Login
+
+![Login Screenshot](./screenshots/login.png)
+
+### Dashboard
+
+![Dashboard Screenshot](./screenshots/dashboard.png)
 
 # Features
 

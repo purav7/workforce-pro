@@ -24,15 +24,19 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  const data = await res.json().catch(() => ({}));
+    const data = await res.json().catch(() => ({}));
+
   if (!res.ok) {
-  if (data?.errors?.length) {
-    const msg = data.errors.map((e) => `${e.field}: ${e.msg}`).join(", ");
-    throw new Error(msg);
+    if (data?.errors?.length) {
+      const msg = data.errors.map((e) => `${e.field}: ${e.msg}`).join(", ");
+      throw new Error(msg);
+    }
+    throw new Error(data.message || "Request failed");
   }
-  throw new Error(data.message || "Request failed");
+
+  return data;
 }
-}
+
 
 export const api = {
   login: (email, password) =>
